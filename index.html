@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERICA 공부 공간</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>ERICA 공부 공간</h1>
+  </header>
+
+  <main>
+    <!-- 1. 메인 화면 -->
+    <section id="main-screen" class="screen active">
+      <div class="map-wrap">
+        <img src="images/campus-map.jpg" alt="한양대 ERICA 캠퍼스 지도">
+        <button class="building-btn" data-building="library">학술정보관</button>
+        <!-- 건물 버튼을 이런 식으로 더 추가 -->
+      </div>
+    </section>
+
+    <!-- 2. 건물 화면 -->
+    <section id="building-screen" class="screen">
+      <button id="building-back" class="back-btn">← 뒤로</button>
+      <h2 id="building-name"></h2>
+      <div class="building-layout">
+        <img id="building-photo" src="" alt="건물 외관 사진">
+        <ul id="floor-list"></ul>
+      </div>
+    </section>
+
+    <!-- 3. 공간 상세 화면 -->
+    <section id="space-screen" class="screen">
+      <button id="space-back" class="back-btn">← 뒤로</button>
+      <h2 id="space-title"></h2>
+      <div class="space-layout">
+        <img id="space-photo" src="" alt="공간 내부 사진">
+        <div class="space-info">
+          <p>좌석 수: <span id="space-seats"></span></p>
+          <p>조용한 정도: <span id="space-quiet"></span></p>
+          <p id="space-description"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
