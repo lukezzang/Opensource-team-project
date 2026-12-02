@@ -52,6 +52,18 @@
 > 건물 id = 사진 폴더 이름입니다. 외관 사진은 모두 `images/건물id/outside.jpg`
 > 좌석 수(seats)와 설명(description)은 아직 비어 있어요.
 
+## 지도 위 건물 버튼 위치 (data.js의 x, y · 단위 %)
+> images/map.png 기준 대략적인 위치예요. 화면에 띄워 보고 조금씩 조정해 주세요.
+
+| 건물 | id | x | y |
+|---|---|---|---|
+| 융합교육관 | convergence | 67 | 55 |
+| 학술정보관 | library | 55 | 45 |
+| 제2과학기술관 | science-2 | 64 | 30 |
+| 제1공학관 | engineering-1 | 64 | 39 |
+
+지도 출처: 카카오맵 (왼쪽 아래 kakao 로고는 지우지 않기)
+
 ## 융합교육관 — `convergence`
 | 층 | 공간 이름 (title) | 조용한 정도 (quiet) | 사진 (photo) |
 |---|---|---|---|
