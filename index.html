@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- 한글이 깨지지 않게 설정 -->
+  <meta charset="UTF-8">
+  <!-- 휴대폰 화면 크기에 맞게 보이도록 설정 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERICA 캠퍼스 공부 공간</title>
+  <!-- CSS 파일 연결 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 사이트 제목 -->
+  <header>
+    <h1>ERICA 캠퍼스 공부 공간</h1>
+  </header>
+
+  <main>
+    <!-- 1) 메인 화면: 캠퍼스 지도 -->
+    <section id="map-view">
+      <div id="map">
+        <img id="map-image" src="images/map.png" alt="한양대 ERICA 캠퍼스 지도">
+        <!-- 건물 버튼(.building-label)은 JS가 data.js의 x, y 값을 보고 여기에 만들어 넣음 -->
+      </div>
+    </section>
+
+    <!-- 2) 건물 화면: 처음에는 숨김 -->
+    <section id="building-view" class="hidden">
+      <button id="back-to-map" type="button">← 지도로</button>
+      <h2 id="building-name"></h2>
+      <!-- 건물 외관 사진 (주소는 JS가 넣음) -->
+      <img id="building-photo" alt="건물 외관 사진">
+      <!-- 층 버튼(.floor-item)은 JS가 여기에 만들어 넣음 -->
+      <div id="floor-list"></div>
+    </section>
+
+    <!-- 3) 공간 화면: 처음에는 숨김 -->
+    <section id="space-view" class="hidden">
+      <button id="back-to-building" type="button">← 건물로</button>
+      <!-- 공간 카드(.space-card)는 JS가 여기에 만들어 넣음 -->
+      <div id="space-list"></div>
+    </section>
+  </main>
+
+  <!-- JS 파일 연결: 반드시 이 순서대로 (데이터 → 화면 그리기 → 클릭 처리) -->
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
