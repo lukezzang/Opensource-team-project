@@ -8,3 +8,4 @@ if __name__ == "__main__":
 
 if greet(name):
     
+ㅑ아오비ㅏㅗㄹ보;ㅏㅣ롭ㅈ
