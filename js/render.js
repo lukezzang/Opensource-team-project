@@ -4,9 +4,6 @@
 // - 어떤 버튼을 눌렀는지 main.js가 알 수 있도록, 버튼마다 data-id / data-floor 표시를 붙여둠
 // - 이름(id, class)은 docs/naming.md 약속을 그대로 사용
 
-// 아직 비어 있는 값 대신 보여줄 글자
-const EMPTY_TEXT = "정보 준비 중";
-
 
 // ─────────────────────────────────────────────
 // 1) 메인 화면: 지도 위에 건물 버튼(.building-label) 만들기
@@ -86,23 +83,19 @@ function renderSpaces(spaces) {
     title.textContent = space.title;
     card.appendChild(title);
 
-    // 좌석 수 (비어 있으면 "정보 준비 중")
-    const seats = document.createElement("p");
-    seats.className = "space-seats";
-    seats.textContent = space.seats ? "좌석 " + space.seats + "석" : "좌석 " + EMPTY_TEXT;
-    card.appendChild(seats);
-
-    // 조용한 정도
+    // 조용한 정도 (팀 결정: 좌석 수 대신 이것만 표시)
     const quiet = document.createElement("p");
     quiet.className = "space-quiet";
     quiet.textContent = space.quiet;
     card.appendChild(quiet);
 
-    // 설명 (비어 있으면 "정보 준비 중")
-    const desc = document.createElement("p");
-    desc.className = "space-desc";
-    desc.textContent = space.description || "설명 " + EMPTY_TEXT;
-    card.appendChild(desc);
+    // 설명: data.js에 설명이 있을 때만 표시
+    if (space.description) {
+      const desc = document.createElement("p");
+      desc.className = "space-desc";
+      desc.textContent = space.description;
+      card.appendChild(desc);
+    }
 
     spaceList.appendChild(card);
   });
