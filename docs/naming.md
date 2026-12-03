@@ -43,3 +43,4 @@
 | 이름 | 종류 | 설명 |
 |---|---|---|
 | .hidden | class | display: none. 처음에는 #building-view, #space-view에 붙어 있음 |
+
