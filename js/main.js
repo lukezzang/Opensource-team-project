@@ -65,7 +65,11 @@ document.getElementById("floor-list").addEventListener("click", function (event)
   const floor = currentBuilding.floors.find(function (f) {
     return f.floor === floorNumber;
   });
-  if (!floor) return;
+    if (!floor) return;
+
+  // 공간 화면 제목 바꾸기 (예: "학술정보관 2층")
+  document.getElementById("space-heading").textContent =
+    currentBuilding.name + " " + floor.floor + "층";
 
   renderSpaces(floor.spaces);
   showView("space-view");
