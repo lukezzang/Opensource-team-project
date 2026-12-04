@@ -25,7 +25,7 @@
 |---|---|---|---|
 | #space-view | id | 공간 화면 전체 | HTML |
 | #back-to-building | id | 건물로 돌아가는 버튼 | HTML |
-| #space-list | id | 공간 카드들이 들어가는 곳 | HTML |
+| #space-heading | id | 공간 화면 제목 (예: 학술정보관 2층) | HTML (글자는 JS) |
 | .space-card | class | 공간 정보 카드 하나 | JS |
 
 ### 공간 카드 안쪽 (제안, JS가 이 모양으로 만들기)
