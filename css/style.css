@@ -220,7 +220,7 @@ header h1 {
 /* ---------------------------------------------------------
    6. 공간 화면: 사진 + 정보 카드
       카드 안 클래스 (docs/naming.md):
-      .space-photo / .space-title / .space-quiet / .space-seats / .space-desc
+      .git / .space-title / .space-quiet / .space-seats / .space-desc
       지금 표시: 사진, 이름, 조용한 정도
    --------------------------------------------------------- */
 #back-to-building {
