@@ -65,7 +65,7 @@ const buildings = [
     name: "학술정보관",
     photo: "images/library/outside.jpg",
     x: 55,
-    y: 45,
+    y: 46,
     floors: [
       {
         floor: 1,
