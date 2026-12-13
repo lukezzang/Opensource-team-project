@@ -220,7 +220,7 @@ header h1 {
 /* ---------------------------------------------------------
    6. 공간 화면: 사진 + 정보 카드
       카드 안 클래스 (docs/naming.md):
-      .space-photo / .space-title / .space-quiet / .space-seats / .space-desc
+      .git / .space-title / .space-quiet / .space-seats / .space-desc
       지금 표시: 사진, 이름, 조용한 정도
    --------------------------------------------------------- */
 #back-to-building {
@@ -347,5 +347,63 @@ footer {
     .floor-item {
         font-size: 16px;
         padding: var(--space-m);
+    }
+}
+
+/* ---------------------------------------------------------
+   10. 화면 전환 애니메이션 (style/css-fix)
+       .hidden이 풀려 화면이 다시 나타날 때마다 0.3초 동안 서서히 보임
+   --------------------------------------------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);   /* 살짝 아래에서 올라오는 느낌 */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#map-view,
+#building-view,
+#space-view {
+    animation: fadeIn 0.3s ease;
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션을 끔 */
+@media (prefers-reduced-motion: reduce) {
+    #map-view,
+    #building-view,
+    #space-view {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------
+   11. 휴대폰 지도 (style/css-fix)
+       좁은 화면에서 건물 라벨이 겹치지 않게
+       지도를 일정 너비 아래로 줄이지 않고, 옆으로 밀어서 보게 함
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+    #map-view {
+        overflow-x: auto;                       /* 지도가 넘치면 가로 스크롤 */
+        -webkit-overflow-scrolling: touch;      /* 아이폰에서 부드럽게 밀리도록 */
+    }
+
+    #map {
+        min-width: 640px;                       /* 라벨 간격이 유지되는 최소 지도 너비 */
+    }
+
+    /* 지도 아래 안내 문구 (휴대폰에서만 보임) */
+    #map-view::after {
+        content: "← 지도를 옆으로 밀어 보세요 →";
+        display: block;
+        margin-top: var(--space-s);
+        font-size: 13px;
+        color: var(--color-text-sub);
+        text-align: center;
+        position: sticky;                       /* 스크롤해도 화면 가운데에 고정 */
+        left: 0;
     }
 }
