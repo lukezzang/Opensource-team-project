@@ -61,9 +61,16 @@ function renderBuilding(building) {
 // 3) 공간 화면: 그 층의 공간마다 카드(.space-card) 만들기
 //    카드 모양은 docs/naming.md의 "공간 카드 안쪽"과 같음
 // ─────────────────────────────────────────────
+// 사진 확대 기능 (오픈소스 medium-zoom). 한 번만 만들어 두고 계속 씀
+// 라이브러리를 못 불러온 경우(인터넷 문제 등)에도 사이트는 그대로 동작하도록 확인
+const zoom = typeof mediumZoom === "function"
+  ? mediumZoom({ margin: 24, background: "rgba(0, 0, 0, 0.85)" })
+  : null;
+
 function renderSpaces(spaces) {
   const spaceList = document.getElementById("space-list");
   spaceList.innerHTML = "";               // 이전에 보던 층의 카드 지우기
+  if (zoom) zoom.detach();                // 이전 층 사진들은 확대 대상에서 빼기
 
   spaces.forEach(function (space) {
     const card = document.createElement("article");
@@ -76,6 +83,7 @@ function renderSpaces(spaces) {
     photo.alt = space.title + " 사진";
     photo.loading = "lazy";               // 화면에 보일 때 사진을 불러와서 첫 화면이 빨라짐
     card.appendChild(photo);
+    if (zoom) zoom.attach(photo);         // 이 사진을 누르면 크게 보이게
 
     // 공간 이름
     const title = document.createElement("h3");
