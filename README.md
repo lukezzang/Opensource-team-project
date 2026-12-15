@@ -1,5 +1,10 @@
 # 🏫 ERICA 캠퍼스 공부 공간
 
+> ⚠️ **실험용 브랜치 (`experiment/redesign`)**
+> 이 브랜치는 디자인을 새로 시도해 보는 **개인 실험**입니다. `develop`, `main`에는 합치지 않습니다.
+> 바뀐 파일: `index.html`, `css/style.css`, `js/render.js`, `js/main.js` (데이터 `js/data.js`와 사진은 그대로)
+> 새로 넣은 것: 건물 카드, 연두색 캠퍼스 지도, 층별 조용한 정도 그래프, 전체 공간 검색·필터, 찜(하트), 링크 공유(?building=…&floor=…)
+
 > 한양대학교 ERICA 캠퍼스 안에서 공부할 수 있는 공간을 한눈에 찾아볼 수 있는 웹사이트입니다.
 
 🔗 **사이트 주소: https://lukezzang.github.io/Opensource-team-project/**
