@@ -6,46 +6,321 @@
   <!-- 휴대폰 화면 크기에 맞게 보이도록 설정 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ERICA 캠퍼스 공부 공간</title>
-  <!-- CSS 파일 연결 -->
+  <meta name="description" content="한양대학교 ERICA 캠퍼스 4개 건물, 27곳의 공부 공간을 사진과 조용한 정도로 한눈에 찾아보세요.">
+  <meta name="theme-color" content="#f3f0e8">
+  <!-- JS가 켜져 있으면 표시 (스크롤하면 나타나는 효과는 JS가 있을 때만 사용) -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- 오픈소스 글꼴: Pretendard (SIL OFL). 쓰는 글자만 골라 받아서 빠름 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <!-- 우리 CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- 사이트 제목 -->
-  <header>
-    <h1>ERICA 캠퍼스 공부 공간</h1>
+  <!-- ───────── 아이콘 모음 (SVG). 아래에서 <use href="#i-이름">으로 꺼내 씀 ───────── -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7.1 4c2.1 0 3.6 1.2 4.9 2.9C13.3 5.2 14.8 4 16.9 4c3.5 0 5.7 3.4 4.4 6.8C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- 키보드 사용자를 위한 "본문으로 바로 가기" (Tab 키를 누르면 보임) -->
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ═════════════ 상단 메뉴 ═════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="ERICA Study 맨 위로">
+        <svg class="logo-mark" aria-hidden="true"><use href="#i-spark"/></svg>
+        <span>ERICA Study</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#buildings">건물</a>
+        <a href="#campus-map">캠퍼스 지도</a>
+        <a href="#spaces">전체 공간</a>
+        <a href="#about">소개</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="nav-search" type="button" aria-label="공간 이름으로 검색하기">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <a class="btn btn-dark btn-sm" href="#campus-map">공간 찾기</a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <!-- 1) 메인 화면: 캠퍼스 지도 -->
-    <section id="map-view">
-      <div id="map">
-        <img id="map-image" src="images/map.png" alt="한양대 ERICA 캠퍼스 지도">
-        <!-- 건물 버튼(.building-label)은 JS가 data.js의 x, y 값을 보고 여기에 만들어 넣음 -->
+  <main id="main">
+    <!-- ═════════════ 1) 첫 화면 (히어로) ═════════════ -->
+    <section class="hero container" id="top">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Hanyang Univ. ERICA · Study Spaces</p>
+        <h1 class="hero-title">오늘은 어디서<br>공부할까?</h1>
+        <p class="hero-sub">찾고. 고르고. 집중하기.</p>
+        <p class="hero-desc">
+          ERICA 캠퍼스 <strong data-stat="buildings">4</strong>개 건물, <strong data-stat="spaces">27</strong>곳의 공부 공간을
+          사진과 조용한 정도로 한눈에 비교해 보세요.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-dark btn-arrow" href="#campus-map">
+            지도에서 찾기
+            <span class="arrow-dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="link-arrow" href="#spaces">전체 공간 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+
+      <!-- 오른쪽 그림: 아치 모양 사진 + 연두 원 + 궤도선 + 떠 있는 카드 -->
+      <div class="hero-visual reveal" aria-hidden="true">
+        <span class="hero-blob"></span>
+        <svg class="orbit orbit-hero" viewBox="0 0 600 300" preserveAspectRatio="none"><ellipse cx="300" cy="150" rx="296" ry="110"/></svg>
+        <svg class="spark spark-hero-1"><use href="#i-spark"/></svg>
+        <svg class="spark spark-hero-2"><use href="#i-spark"/></svg>
+
+        <div class="hero-arch">
+          <img src="images/engineering-1/1-3.jpg" alt="" fetchpriority="high">
+        </div>
+        <div class="hero-mini">
+          <img src="images/convergence/2-3.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- 떠 있는 카드 1: 공간 수 -->
+        <div class="float-card float-stat">
+          <div class="avatar-stack">
+            <img src="images/library/4-1.jpg" alt="" loading="lazy">
+            <img src="images/convergence/5-2.jpg" alt="" loading="lazy">
+            <img src="images/library/1.jpg" alt="" loading="lazy">
+          </div>
+          <div>
+            <strong><span data-stat="spaces">27</span>곳+</strong>
+            <span>캠퍼스 공부 공간</span>
+          </div>
+        </div>
+
+        <!-- 떠 있는 카드 2: 추천 공간 -->
+        <div class="float-card float-pick">
+          <span class="pick-dot"></span>
+          <div>
+            <strong>집중열람실</strong>
+            <span>학술정보관 4층 · 매우 조용함</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2) 건물 화면: 처음에는 숨김 -->
-    <section id="building-view" class="hidden">
-      <button id="back-to-map" type="button">← 지도로</button>
-      <h2 id="building-name"></h2>
-      <!-- 건물 외관 사진 (주소는 JS가 넣음) -->
-      <img id="building-photo" alt="건물 외관 사진">
-      <!-- 층 버튼(.floor-item)은 JS가 여기에 만들어 넣음 -->
-      <div id="floor-list"></div>
+    <!-- 숫자로 보는 사이트 (JS가 data.js를 세서 숫자를 채움) -->
+    <section class="container stats reveal" aria-label="한눈에 보는 숫자">
+      <div class="stat"><strong data-stat="buildings">4</strong><span>건물</span></div>
+      <div class="stat"><strong data-stat="floors">11</strong><span>층</span></div>
+      <div class="stat"><strong data-stat="spaces">27</strong><span>공부 공간</span></div>
+      <div class="stat"><strong data-stat="quiet">15</strong><span>조용한 공간</span></div>
     </section>
 
-    <!-- 3) 공간 화면: 처음에는 숨김 -->
-        <section id="space-view" class="hidden">
-      <button id="back-to-building" type="button">← 건물로</button>
-      <!-- 지금 보고 있는 건물과 층 (예: 학술정보관 2층). 글자는 JS가 넣음 -->
-      <h2 id="space-heading"></h2>
-      <!-- 공간 카드(.space-card)는 JS가 여기에 만들어 넣음 -->
-      <div id="space-list"></div>
+    <!-- ═════════════ 2) 건물 카드 ═════════════ -->
+    <section class="section container buildings" id="buildings">
+      <div class="section-intro reveal">
+        <p class="eyebrow">Buildings</p>
+        <h2>건물마다 다른<br>공부 분위기</h2>
+        <p class="muted">카드를 누르면 그 건물의 층과 공간이 아래에 바로 열려요.</p>
+        <a class="link-arrow" href="#campus-map">지도에서 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <!-- 건물 카드(.building-card)는 JS가 data.js를 보고 만들어 넣음 -->
+      <div class="building-cards" id="building-cards"></div>
+    </section>
+
+    <!-- ═════════════ 3) 캠퍼스 지도 (연두 블록) ═════════════ -->
+    <section class="section container map-section" id="campus-map">
+      <div class="map-block reveal">
+        <svg class="orbit orbit-map" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="150" rx="296" ry="120"/></svg>
+        <svg class="spark spark-map" aria-hidden="true"><use href="#i-spark"/></svg>
+        <!-- 지도는 건물들이 모여 있는 부분만 크게 잘라서 보여줌 -->
+        <div class="map-frame" id="map-view">
+          <div id="map">
+            <img id="map-image" src="images/map.png" alt="한양대 ERICA 캠퍼스 지도 (건물 위치)">
+            <!-- 건물 핀(.building-label)은 JS가 data.js의 x, y 값을 보고 여기에 만들어 넣음 -->
+          </div>
+        </div>
+        <p class="map-caption">지도 © Kakao</p>
+      </div>
+
+      <div class="map-copy reveal">
+        <p class="eyebrow">Campus Map</p>
+        <h2>지도에서<br>건물을 골라보세요</h2>
+        <p class="muted">지도 위 핀이나 건물 목록에서 하나를 고르면, 층별 공간이 바로 아래에 열려요.</p>
+        <a class="btn btn-outline btn-arrow" href="#spaces">
+          전체 공간 보기
+          <span class="arrow-dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+
+      <!-- 건물 목록(.building-row)은 JS가 만들어 넣음 -->
+      <ul class="building-list reveal" id="building-list" aria-label="건물 목록"></ul>
+    </section>
+
+    <!-- ═════════════ 4) 건물 → 층 → 공간 (고르면 열리는 부분) ═════════════ -->
+    <section class="section container explorer" id="explore" aria-labelledby="explore-title">
+      <h2 class="visually-hidden" id="explore-title">건물별 층과 공간</h2>
+
+      <!-- 아직 건물을 안 골랐을 때 -->
+      <div class="explorer-empty" id="explorer-empty">
+        <svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>
+        <p><strong>건물을 먼저 골라 주세요</strong></p>
+        <p class="muted">위의 건물 카드나 지도에서 선택하면 층별 공간이 여기에 나와요.</p>
+      </div>
+
+      <!-- 건물을 골랐을 때 (처음에는 숨김) -->
+      <div class="explorer-body hidden" id="building-view">
+        <div class="explorer-head">
+          <div class="explorer-photo">
+            <!-- 건물 외관 사진 (주소는 JS가 넣음) -->
+            <img id="building-photo" alt="건물 외관 사진">
+            <button class="chip chip-glass" id="back-to-map" type="button">
+              <svg aria-hidden="true"><use href="#i-arrow-left"/></svg> 지도로
+            </button>
+          </div>
+
+          <div class="explorer-info">
+            <p class="eyebrow">Step 2 · 층 고르기</p>
+            <h3 class="explorer-name" id="building-name"></h3>
+            <p class="explorer-meta" id="building-meta"></p>
+
+            <!-- 이 건물의 조용한 정도 분포 (막대) -->
+            <div class="quiet-bars" id="building-quiet" aria-label="조용한 정도별 공간 수"></div>
+
+            <!-- 층 버튼(.floor-item)은 JS가 여기에 만들어 넣음 -->
+            <div class="floor-tabs" id="floor-list" role="group" aria-label="층 선택"></div>
+          </div>
+        </div>
+
+        <div class="space-head" id="space-view">
+          <div>
+            <p class="eyebrow">Step 3 · 공간</p>
+            <!-- 지금 보고 있는 건물과 층 (예: 학술정보관 2층). 글자는 JS가 넣음 -->
+            <h3 id="space-heading"></h3>
+          </div>
+          <p class="muted" id="space-count"></p>
+        </div>
+        <!-- 공간 카드(.space-card)는 JS가 여기에 만들어 넣음 -->
+        <div class="space-grid" id="space-list"></div>
+      </div>
+    </section>
+
+    <!-- ═════════════ 5) 검은 배너: 조용한 정도로 고르기 ═════════════ -->
+    <section class="container">
+      <div class="banner reveal">
+        <div class="banner-copy">
+          <h2>조용한 정도로<br><span class="text-lime">오늘의 자리</span> 고르기</h2>
+          <p>시험 기간엔 집중열람실, 팀플엔 그룹 스터디룸. 지금 필요한 분위기를 골라보세요.</p>
+          <!-- 조용한 정도 버튼은 JS가 만들어 넣음 (누르면 아래 전체 공간이 그 조건으로 걸러짐) -->
+          <div class="quiet-chips" id="quiet-shortcuts"></div>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <svg class="orbit orbit-banner" viewBox="0 0 600 300" preserveAspectRatio="none"><ellipse cx="300" cy="150" rx="296" ry="96"/></svg>
+          <div class="banner-photo"><img src="images/convergence/5-2.jpg" alt="" loading="lazy"></div>
+          <svg class="spark spark-banner"><use href="#i-spark"/></svg>
+          <svg class="spark spark-banner-2"><use href="#i-spark"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ 6) 전체 공간 (검색 + 필터 + 찜) ═════════════ -->
+    <section class="section container" id="spaces">
+      <div class="section-row reveal">
+        <div>
+          <p class="eyebrow">All Spaces</p>
+          <h2>지금 둘러보기 좋은 공간</h2>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="filter-bar reveal" role="search">
+        <label class="search-field">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="visually-hidden">공간 이름 검색</span>
+          <input id="space-search" type="search" placeholder="공간 이름 검색 (예: 열람실, 라운지)" autocomplete="off">
+        </label>
+        <div class="filter-group">
+          <span class="filter-label">건물</span>
+          <div class="chip-row" id="building-filter" role="group" aria-label="건물로 거르기"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">조용한 정도</span>
+          <div class="chip-row" id="quiet-filter" role="group" aria-label="조용한 정도로 거르기"></div>
+        </div>
+        <div class="filter-actions">
+          <button class="chip chip-heart" id="fav-toggle" type="button" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-heart"/></svg> 찜한 공간만 <span class="fav-count" id="fav-count">0</span>
+          </button>
+          <button class="link-reset" id="filter-reset" type="button">초기화</button>
+        </div>
+      </div>
+
+      <!-- 전체 공간 카드는 JS가 만들어 넣음 -->
+      <div class="space-grid space-grid-all" id="all-spaces"></div>
+      <div class="no-result hidden" id="no-result">
+        <svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>
+        <p><strong>조건에 맞는 공간이 없어요</strong></p>
+        <p class="muted">검색어나 필터를 바꿔 보세요.</p>
+      </div>
+    </section>
+
+    <!-- ═════════════ 7) 소개 ═════════════ -->
+    <section class="section container about" id="about">
+      <div class="about-card reveal">
+        <p class="eyebrow">About</p>
+        <h2>ERICA 학생이 직접 다니며<br>찍고 정리한 공부 공간 안내</h2>
+        <p class="muted">
+          빈 자리를 찾아 건물을 돌아다니는 시간을 줄이고 싶어서 시작한 오픈소스SW 팀 프로젝트예요.
+          공간 사진은 팀원이 직접 촬영했고, 조용한 정도는 직접 머물러 보고 정했어요.
+        </p>
+      </div>
+      <ul class="team reveal" aria-label="팀원">
+        <li><span class="team-avatar">유</span><div><strong>유재현</strong><span>기획 · 콘텐츠</span></div></li>
+        <li><span class="team-avatar">민</span><div><strong>김민서</strong><span>HTML</span></div></li>
+        <li><span class="team-avatar">류</span><div><strong>류현위</strong><span>CSS</span></div></li>
+        <li><span class="team-avatar">찬</span><div><strong>김민찬</strong><span>JavaScript</span></div></li>
+      </ul>
     </section>
   </main>
-  <!-- 페이지 맨 아래: 출처 -->
-  <footer>
-    <p>지도 이미지 출처: 카카오맵 · 공간 사진: 팀원 직접 촬영</p>
+
+  <!-- ═════════════ 페이지 맨 아래 ═════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="logo logo-light" href="#top">
+          <svg class="logo-mark" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span>ERICA Study</span>
+        </a>
+        <p>한양대학교 ERICA 캠퍼스 공부 공간 안내<br>오픈소스SW 팀 프로젝트</p>
+      </div>
+      <div class="footer-col">
+        <h3>바로가기</h3>
+        <a href="#buildings">건물</a>
+        <a href="#campus-map">캠퍼스 지도</a>
+        <a href="#spaces">전체 공간</a>
+        <a href="#about">소개</a>
+      </div>
+      <div class="footer-col">
+        <h3>출처</h3>
+        <p>지도 이미지 출처: 카카오맵 · 공간 사진: 팀원 직접 촬영</p>
+        <p>오픈소스: medium-zoom (MIT), Pretendard (SIL OFL)</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ERICA Study Team</span>
+      <a class="footer-gh" href="https://github.com/lukezzang/Opensource-team-project">
+        <svg aria-hidden="true"><use href="#i-github"/></svg> GitHub
+      </a>
+      <a class="to-top" href="#top">맨 위로 <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
   </footer>
 
   <!-- 오픈소스 라이브러리: 사진 확대 (medium-zoom, MIT). 우리 JS보다 먼저 불러와야 함 -->
