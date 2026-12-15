@@ -78,6 +78,14 @@ function arrowDot() {
   return dot;
 }
 
+// 조용한 정도 색 동그라미 (색은 CSS가 data-level을 보고 정함)
+function quietSwatch(level) {
+  const swatch = el("span", "q-swatch");
+  swatch.dataset.level = level;
+  swatch.setAttribute("aria-hidden", "true");
+  return swatch;
+}
+
 // 조용한 정도 막대 4칸
 function quietMeter(level) {
   const meter = el("span", "meter");
@@ -274,6 +282,7 @@ function renderQuietBars(building) {
     }).length;
 
     const row = el("div", "quiet-row");
+    row.dataset.level = q.level;           // 점 색깔을 정하는 표시 (CSS)
     const label = el("span", "label");
     label.appendChild(quietMeter(q.level));
     label.appendChild(document.createTextNode(q.name));
@@ -402,7 +411,7 @@ function renderSpaces(boxId, spaces, options) {
 
 
 // ─────────────────────────────────────────────
-// 8) 필터 칩 (건물, 조용한 정도) + 검은 배너의 조용한 정도 버튼
+// 8) 필터 칩 (건물, 조용한 정도) + 남색 배너의 조용한 정도 버튼
 // ─────────────────────────────────────────────
 function renderFilterChips() {
   // 건물 칩
@@ -419,11 +428,11 @@ function renderFilterChips() {
   quietBox.appendChild(makeFilterChip("전체", "all"));
   QUIET_LEVELS.forEach(function (q) {
     const chip = makeFilterChip(q.name, q.name);
-    chip.prepend(quietMeter(q.level));
+    chip.prepend(quietSwatch(q.level));
     quietBox.appendChild(chip);
   });
 
-  // 검은 배너 버튼: 조용한 정도 + 그 정도인 공간 수
+  // 남색 배너 버튼: 조용한 정도 + 그 정도인 공간 수
   const shortcutBox = document.getElementById("quiet-shortcuts");
   shortcutBox.innerHTML = "";
   QUIET_LEVELS.forEach(function (q) {
@@ -434,6 +443,7 @@ function renderFilterChips() {
     const chip = el("button", "chip");
     chip.type = "button";
     chip.dataset.value = q.name;
+    chip.dataset.level = q.level;          // 버튼 색을 정하는 표시 (CSS)
     chip.appendChild(quietMeter(q.level));
     chip.appendChild(document.createTextNode(q.name));
     chip.appendChild(el("span", "chip-num", count + "곳"));

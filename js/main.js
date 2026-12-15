@@ -267,7 +267,7 @@ document.getElementById("quiet-filter").addEventListener("click", function (even
   applyFilters();
 });
 
-// 검은 배너의 조용한 정도 버튼 → 전체 공간을 그 조건으로 거르고 그곳으로 이동
+// 남색 배너의 조용한 정도 버튼 → 전체 공간을 그 조건으로 거르고 그곳으로 이동
 document.getElementById("quiet-shortcuts").addEventListener("click", function (event) {
   const chip = event.target.closest(".chip");
   if (!chip) return;

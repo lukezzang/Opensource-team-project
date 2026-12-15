@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ERICA 캠퍼스 공부 공간</title>
   <meta name="description" content="한양대학교 ERICA 캠퍼스 4개 건물, 27곳의 공부 공간을 사진과 조용한 정도로 한눈에 찾아보세요.">
-  <meta name="theme-color" content="#f3f0e8">
+  <meta name="theme-color" content="#0e4a84">
   <!-- JS가 켜져 있으면 표시 (스크롤하면 나타나는 효과는 JS가 있을 때만 사용) -->
   <script>document.documentElement.classList.add("js");</script>
 
@@ -78,7 +78,7 @@
         </div>
       </div>
 
-      <!-- 오른쪽 그림: 아치 모양 사진 + 연두 원 + 궤도선 + 떠 있는 카드 -->
+      <!-- 오른쪽 그림: 아치 모양 사진 + 하늘색 원 + 궤도선 + 떠 있는 카드 -->
       <div class="hero-visual reveal" aria-hidden="true">
         <span class="hero-blob"></span>
         <svg class="orbit orbit-hero" viewBox="0 0 600 300" preserveAspectRatio="none"><ellipse cx="300" cy="150" rx="296" ry="110"/></svg>
@@ -136,7 +136,7 @@
       <div class="building-cards" id="building-cards"></div>
     </section>
 
-    <!-- ═════════════ 3) 캠퍼스 지도 (연두 블록) ═════════════ -->
+    <!-- ═════════════ 3) 캠퍼스 지도 (하늘색 블록) ═════════════ -->
     <section class="section container map-section" id="campus-map">
       <div class="map-block reveal">
         <svg class="orbit orbit-map" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="300" cy="150" rx="296" ry="120"/></svg>
@@ -213,12 +213,16 @@
       </div>
     </section>
 
-    <!-- ═════════════ 5) 검은 배너: 조용한 정도로 고르기 ═════════════ -->
+    <!-- ═════════════ 5) 남색 배너: 조용한 정도로 고르기 ═════════════ -->
     <section class="container">
       <div class="banner reveal">
         <div class="banner-copy">
-          <h2>조용한 정도로<br><span class="text-lime">오늘의 자리</span> 고르기</h2>
+          <h2>조용한 정도로<br><span class="text-sky">오늘의 자리</span> 고르기</h2>
           <p>시험 기간엔 집중열람실, 팀플엔 그룹 스터디룸. 지금 필요한 분위기를 골라보세요.</p>
+          <!-- 조용한 정도 색 띠: 연한 하늘색(조용함) → 진한 남색(시끄러움) -->
+          <div class="quiet-scale" aria-hidden="true">
+            <span>매우 조용함</span><i></i><span>시끄러움</span>
+          </div>
           <!-- 조용한 정도 버튼은 JS가 만들어 넣음 (누르면 아래 전체 공간이 그 조건으로 걸러짐) -->
           <div class="quiet-chips" id="quiet-shortcuts"></div>
         </div>
