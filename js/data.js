@@ -110,8 +110,7 @@ const buildings = [
         floor: 1,
         spaces: [
           { title: "과방 앞", quiet: "시끄러움", description: "", photo: "images/science-2/1-1.jpg" },
-          // TODO: 공간 이름 확인되면 바꾸기 (naming.md에 "이름 확인 중"으로 되어 있음)
-          { title: "(이름 확인 중)", quiet: "조용함", description: "", photo: "images/science-2/1-2.jpg" },
+          { title: "IC PBL 오픈스페이스", quiet: "조용함", description: "", photo: "images/science-2/1-2.jpg" },
           { title: "오픈스페이스", quiet: "시끄러움", description: "", photo: "images/science-2/1-3.jpg" }
         ]
       }

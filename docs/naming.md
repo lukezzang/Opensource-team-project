@@ -97,7 +97,7 @@
 | 층 | 공간 이름 (title) | 조용한 정도 (quiet) | 사진 (photo) |
 |---|---|---|---|
 | 1 | 과방 앞 | 시끄러움 | images/science-2/1-1.jpg |
-| 1 | (이름 확인 중) | 조용함 | images/science-2/1-2.jpg |
+| 1 | IC PBL 오픈스페이스 | 조용함 | images/science-2/1-2.jpg |
 | 1 | 오픈스페이스 | 시끄러움 | images/science-2/1-3.jpg |
 
 ## 제1공학관 (해동학술정보실) — `engineering-1`
