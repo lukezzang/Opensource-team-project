@@ -1,0 +1,411 @@
+/* =========================================================
+   ERICA 공부 공간 소개 - style.css
+   담당: CSS (hyeonwi2006)
+   화면 3개: #map-view(메인 지도) → #building-view(건물) → #space-view(공간)
+   ========================================================= */
+
+/* Pretendard 글꼴 불러오기 (안 되면 Noto Sans KR → 기본 글꼴 순서로 사용) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+
+/* ---------------------------------------------------------
+   1. 변수: 색, 글꼴, 간격을 한곳에 모아 둠
+      → 여기 값만 바꾸면 사이트 전체가 같이 바뀜
+   --------------------------------------------------------- */
+:root {
+    /* 색 */
+    --color-main: #0e4a84;        /* 한양 블루 (메인색) */
+    --color-main-dark: #0a3663;   /* 마우스 올렸을 때, 진한 글자 */
+    --color-main-light: #e6eef7;  /* 옅은 파랑 배경 */
+    --color-white: #ffffff;       /* 보조색: 흰색 (카드·버튼 배경, 파란 배경 위 글자) */
+    --color-bg: #f4f6fa;          /* 페이지 배경 */
+    --color-text: #222222;        /* 본문 글자 */
+    --color-text-sub: #666666;    /* 설명 글자 */
+    --color-line: #dde3ea;        /* 테두리 */
+
+    /* 글꼴 */
+    --font-main: "Pretendard", "Noto Sans KR", sans-serif;
+
+    /* 간격 */
+    --space-xs: 4px;
+    --space-s: 8px;
+    --space-m: 16px;
+    --space-l: 24px;
+    --space-xl: 40px;
+
+    /* 모서리 둥글기 */
+    --radius-s: 8px;
+    --radius-m: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   2. 기본 설정
+   --------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;   /* 테두리와 여백을 크기에 포함 */
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* 화면 전환용: JS가 이 클래스를 붙이면 숨겨짐 */
+.hidden {
+    display: none;
+}
+
+
+/* ---------------------------------------------------------
+   3. 머리말 / 화면 공통 틀
+   --------------------------------------------------------- */
+header {
+    background-color: var(--color-main);
+    color: var(--color-white);
+    text-align: center;
+    padding: var(--space-l) var(--space-m);
+}
+
+header h1 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* 세 화면 공통: 가운데 정렬 + 최대 너비 */
+#map-view,
+#building-view,
+#space-view {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--space-l) var(--space-m);
+}
+
+/* 각 화면의 제목 */
+#map-view h2,
+#space-view h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-main-dark);
+    margin-bottom: var(--space-m);
+}
+
+
+/* ---------------------------------------------------------
+   4. 메인 화면: 캠퍼스 지도 + 건물 이름 라벨
+   --------------------------------------------------------- */
+#map {
+    position: relative;          /* 라벨을 지도 위에 올리기 위한 기준점 */
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-white);
+}
+
+#map-image {
+    width: 100%;                 /* 지도는 화면 너비에 맞춤 */
+    height: auto;
+}
+
+/* 건물 이름 라벨
+   위치는 JS나 HTML에서 style="left: 30%; top: 40%;"처럼 지정 */
+.building-label {
+    position: absolute;
+    transform: translate(-50%, -50%);   /* 좌표가 라벨의 정가운데가 되도록 */
+    background-color: var(--color-main);
+    color: var(--color-white);
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 600;
+    padding: var(--space-s) var(--space-m);
+    border: 2px solid var(--color-white);
+    border-radius: 999px;               /* 양 끝이 동그란 알약 모양 */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    white-space: nowrap;                /* 이름이 두 줄로 안 꺾이게 */
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+/* 마우스 올리면 살짝 커지고 진해짐 */
+.building-label:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    background-color: var(--color-main-dark);
+}
+
+
+/* ---------------------------------------------------------
+   5. 건물 화면: 왼쪽 외관 사진 + 오른쪽 층 목록
+      구조: #back-to-map / #building-name / #building-photo / #floor-list
+      grid로 위 두 줄(버튼, 이름)은 가로 전체, 아래 줄은 사진 | 층 목록
+   --------------------------------------------------------- */
+#building-view {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;          /* 사진 칸을 조금 더 넓게 */
+    grid-template-areas:
+        "back  back"
+        "name  name"
+        "photo list";
+    column-gap: var(--space-l);
+    align-items: start;
+}
+
+/* .hidden이 붙으면 grid보다 숨김이 우선되게 */
+#building-view.hidden {
+    display: none;
+}
+
+#back-to-map {
+    grid-area: back;
+    justify-self: start;                       /* 버튼이 가로로 늘어나지 않게 */
+}
+
+#building-name {
+    grid-area: name;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-main-dark);
+    margin-bottom: var(--space-m);
+}
+
+/* 왼쪽: 외관 사진 */
+#building-photo {
+    grid-area: photo;
+    width: 100%;
+    aspect-ratio: 16 / 9;                      /* 가로 사진 비율 통일 */
+    object-fit: cover;                         /* 비율이 달라도 잘라서 꽉 채움 */
+    border-radius: var(--radius-m);
+    background-color: var(--color-line);       /* 사진 로딩 전 회색 */
+}
+
+/* 오른쪽: 층 버튼 목록 */
+#floor-list {
+    grid-area: list;
+    list-style: none;
+}
+
+/* 층 버튼: 큼직한 버튼 형태 */
+.floor-item {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--space-s);
+    padding: var(--space-m) var(--space-l);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-left: 6px solid var(--color-main);  /* 왼쪽 파란 띠 */
+    border-radius: var(--radius-s);
+    font-family: var(--font-main);
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.floor-item:hover {
+    background-color: var(--color-main-light);
+    color: var(--color-main-dark);
+}
+
+
+/* ---------------------------------------------------------
+   6. 공간 화면: 사진 + 정보 카드
+      카드 안 클래스 (docs/naming.md):
+      .space-photo / .space-title / .space-quiet / .space-seats / .space-desc
+      지금 표시: 사진, 이름, 조용한 정도
+   --------------------------------------------------------- */
+#back-to-building {
+    margin-bottom: var(--space-m);
+}
+
+/* 카드 목록: 넓은 화면에서 2칸씩 */
+#space-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-m);
+}
+
+.space-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-m);
+    overflow: hidden;                          /* 사진 모서리도 둥글게 잘림 */
+}
+
+/* 카드 윗부분 공간 사진 (naming.md: .space-photo) */
+.space-card img,
+.space-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--color-line);
+}
+
+/* 공간 이름 (naming.md: .space-title) */
+.space-card h3,
+.space-title {
+    font-size: 19px;
+    font-weight: 700;
+    padding: var(--space-m) var(--space-m) var(--space-xs);
+}
+
+/* 조용한 정도: 옅은 파랑 뱃지 (naming.md: .space-quiet) */
+.space-quiet {
+    display: inline-block;
+    margin: 0 var(--space-m) var(--space-m);
+    padding: 2px var(--space-s);
+    background-color: var(--color-main-light);
+    color: var(--color-main-dark);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-s);
+}
+
+/* 좌석 수, 설명 (지금은 표시 안 함. 나중에 JS가 넣으면 이 모양으로 보임) */
+.space-seats,
+.space-desc {
+    font-size: 14px;
+    color: var(--color-text-sub);
+    padding: 0 var(--space-m) var(--space-s);
+}
+
+
+/* ---------------------------------------------------------
+   7. 뒤로 가기 버튼 (#back-to-map, #back-to-building 공통)
+   --------------------------------------------------------- */
+#back-to-map,
+#back-to-building {
+    display: inline-block;
+    padding: var(--space-s) var(--space-m);
+    margin-bottom: var(--space-m);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-main);
+    border-radius: var(--radius-s);
+    color: var(--color-main);
+    font-family: var(--font-main);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#back-to-map:hover,
+#back-to-building:hover {
+    background-color: var(--color-main);
+    color: var(--color-white);
+}
+
+
+/* ---------------------------------------------------------
+   8. 꼬리말
+   --------------------------------------------------------- */
+footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-sub);
+    padding: var(--space-xl) var(--space-m);
+    margin-top: var(--space-l);
+    border-top: 1px solid var(--color-line);
+}
+
+
+/* ---------------------------------------------------------
+   9. 768px 이하 (태블릿·휴대폰): 세로로 쌓기
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    /* 건물 화면: 사진 위, 층 목록 아래 */
+    #building-view {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "back"
+            "name"
+            "photo"
+            "list";
+        row-gap: var(--space-m);
+    }
+
+    /* 공간 카드: 한 줄에 하나씩 */
+    #space-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* 지도 라벨은 작게 */
+    .building-label {
+        font-size: 12px;
+        padding: var(--space-xs) var(--space-s);
+    }
+
+    .floor-item {
+        font-size: 16px;
+        padding: var(--space-m);
+    }
+}
+
+/* ---------------------------------------------------------
+   10. 화면 전환 애니메이션 (style/css-fix)
+       .hidden이 풀려 화면이 다시 나타날 때마다 0.3초 동안 서서히 보임
+   --------------------------------------------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);   /* 살짝 아래에서 올라오는 느낌 */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#map-view,
+#building-view,
+#space-view {
+    animation: fadeIn 0.3s ease;
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 애니메이션을 끔 */
+@media (prefers-reduced-motion: reduce) {
+    #map-view,
+    #building-view,
+    #space-view {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------
+   11. 휴대폰 지도 (style/css-fix)
+       좁은 화면에서 건물 라벨이 겹치지 않게
+       지도를 일정 너비 아래로 줄이지 않고, 옆으로 밀어서 보게 함
+   --------------------------------------------------------- */
+@media (max-width: 768px) {
+    #map-view {
+        overflow-x: auto;                       /* 지도가 넘치면 가로 스크롤 */
+        -webkit-overflow-scrolling: touch;      /* 아이폰에서 부드럽게 밀리도록 */
+    }
+
+    #map {
+        min-width: 640px;                       /* 라벨 간격이 유지되는 최소 지도 너비 */
+    }
+
+    /* 지도 아래 안내 문구 (휴대폰에서만 보임) */
+    #map-view::after {
+        content: "← 지도를 옆으로 밀어 보세요 →";
+        display: block;
+        margin-top: var(--space-s);
+        font-size: 13px;
+        color: var(--color-text-sub);
+        text-align: center;
+        position: sticky;                       /* 스크롤해도 화면 가운데에 고정 */
+        left: 0;
+    }
+}
