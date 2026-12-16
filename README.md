@@ -38,6 +38,7 @@
 
 - **뒤로가기**: "← 지도로", "← 건물로" 버튼으로 한 단계씩 돌아갑니다.
 - **화면 전환**: 화면이 바뀔 때 0.3초 동안 서서히 나타납니다. (움직임 줄이기 설정을 켠 사용자는 꺼짐)
+- **사진 확대**: 공간 사진을 누르면 화면 가득 크게 볼 수 있습니다. ([medium-zoom](https://github.com/francoischalifour/medium-zoom) 라이브러리 사용)
 - **휴대폰 화면**: 건물 버튼이 겹치지 않도록 지도를 옆으로 밀어서 보고, 처음 열면 건물들이 있는 가운데로 자동 이동합니다.
 
 <img src="docs/screenshots/4-mobile.png" alt="휴대폰 화면" width="240">
@@ -101,19 +102,19 @@ JavaScript는 수업에서 배운 모듈 분리 방식에 따라 역할별로 �
 
 | 이름 | GitHub | 역할 | 주요 기여 | 관련 PR |
 |---|---|---|---|---|
-| 유재현 | [@lukezzang](https://github.com/lukezzang) | 기획 · 콘텐츠 | 저장소 생성, 기획 및 데이터 형식 설계, 충돌 복구, 공간 화면 제목 기능, README · LICENSE, PR 리뷰 | #4 #7 #8 #9 #13 |
-| 김민서 | [@kminsseo5649-ctrl](https://github.com/kminsseo5649-ctrl) | HTML | 저장소 세팅(`.gitignore`, 폴더), `index.html` 화면 3개, 이름 규칙 문서, 사진 · 지도 정리, PR 리뷰 및 Merge | #2 #3 |
-| 류현위 | [@hyeonwi2006](https://github.com/hyeonwi2006) | CSS | `style.css` 전체 디자인, 모바일 지도 가로 스크롤, 화면 전환 효과, 스타일 가이드 | #5 #10 |
+| 유재현 | [@lukezzang](https://github.com/lukezzang) | 기획 · 콘텐츠 | 저장소 생성, 기획 및 데이터 형식 설계, 충돌 복구, 공간 화면 제목 기능, 사진 확대 기능(medium-zoom), README · 화면 캡처 · LICENSE, PR 리뷰 | #1 #4 #7 #8 #9 #13 #15 #17 |
+| 김민서 | [@kminsseo5649-ctrl](https://github.com/kminsseo5649-ctrl) | HTML | 저장소 세팅(`.gitignore`, 폴더), `index.html` 화면 3개, 이름 규칙 문서, 사진 · 지도 정리, footer 출처 표시, PR 리뷰 및 Merge | #2 #3 #19 |
+| 류현위 | [@hyeonwi2006](https://github.com/hyeonwi2006) | CSS | `style.css` 전체 디자인, 모바일 지도 가로 스크롤, 화면 전환 효과, 스타일 가이드, footer 구분선, CSS 주석 정리, PR 리뷰 | #5 #10 #21 #22 |
 | 김민찬 | [@mascheny1](https://github.com/mascheny1) | JavaScript | `data.js` · `render.js` · `main.js` 화면 전환 기능, 휴대폰 지도 자동 위치 맞춤, PR 리뷰 | #6 #11 |
 
 ## 📊 GitHub 활동 요약
 
 | 항목 | 내용 |
 |---|---|
-| 커밋 | 45개 이상 (4명 모두 참여) |
-| Pull Request | 13개, 모두 리뷰 후 Merge |
-| 코드 리뷰 | Approve · Comment 리뷰 10건 이상, 코드 줄 댓글 포함 |
-| Issue | 할 일을 Issue로 등록하고, PR의 `Closes #번호`로 연결해 Merge 시 자동으로 닫음 |
+| 커밋 | 40개 이상 (Merge 커밋 제외, 4명 모두 참여) |
+| Pull Request | 18개 이상, 모두 Merge (초기 2개를 제외하고 다른 팀원 리뷰 후 Merge) |
+| 코드 리뷰 | 17건 이상 (Approve 14 · Comment 3), 4명 모두 리뷰 참여, 코드 줄 댓글 포함 |
+| Issue | 할 일을 Issue로 등록하고(#12 #14 #16 #18 #20), PR의 `Closes #번호`로 연결해 `main`에 합칠 때 자동으로 닫음 |
 | Release | `v1.0` |
 
 ### 브랜치 전략
